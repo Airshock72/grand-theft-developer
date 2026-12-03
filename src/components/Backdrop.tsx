@@ -5,7 +5,6 @@ interface BackdropProps {
   url: string
 }
 
-// The pinned, scroll-scrubbed video behind a section. It starts loading when the section is a few screens away.
 function Backdrop({ url }: BackdropProps) {
   const video = useRef<HTMLVideoElement>(null)
 

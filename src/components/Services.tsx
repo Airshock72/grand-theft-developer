@@ -7,7 +7,6 @@ import { LINKS, services } from '../content'
 import Backdrop from './Backdrop'
 import Card from './Card'
 
-// The original file, unchanged: every Cloudinary change compresses it or freezes the picture
 function Services() {
   return (
     <section className='pinned services' aria-label={services.heading}>
