@@ -14,6 +14,7 @@ interface Cut {
   side: 'bottom' | 'right' | 'top'
   feather: number
   enlarge?: boolean
+  flop?: boolean
 }
 
 const SOURCE = 'src/assets/source/'
@@ -31,12 +32,20 @@ const cuts: Array<Cut> = [
   { from: 'scenes/projects-developer-supercar.png', to: 'meet-the-developer/scene-mobile', width: 2730, height: 1816, side: 'top', feather: 120, enlarge: true },
   { from: 'scenes/rooftop-full-stack.png', to: 'services/card-short', width: 1920, height: 768, side: 'right', feather: 260 },
   { from: 'scenes/rooftop-full-stack.png', to: 'services/card-short-mobile', crop: { left: 340, top: 0, width: 700, height: 768 }, width: 700, height: 1200, side: 'bottom', feather: 120 },
-  { from: 'scenes/site-glow-hotel-sign.png', to: 'services/card-tall-mobile', crop: { left: 0, top: 0, width: 960, height: 887 }, width: 960, height: 1500, side: 'bottom', feather: 140 }
+  { from: 'scenes/site-glow-hotel-sign.png', to: 'services/card-tall-mobile', crop: { left: 0, top: 0, width: 960, height: 887 }, width: 960, height: 1500, side: 'bottom', feather: 140 },
+  { from: 'banners/sunset-coast.png', to: 'highlights/open-to-work-mobile', crop: { left: 820, top: 0, width: 800, height: 793 }, width: 800, height: 1260, side: 'bottom', feather: 120 },
+  // Moved left so its text has room on the right
+  { from: 'banners/vault-heist.png', to: 'highlights/the-heist', crop: { left: 560, top: 0, width: 1423, height: 793 }, width: 1983, height: 793, side: 'right', feather: 160 },
+  { from: 'banners/vault-heist.png', to: 'highlights/the-heist-mobile', crop: { left: 830, top: 0, width: 800, height: 793 }, width: 800, height: 1260, side: 'bottom', feather: 120 },
+  // Mirrored so its text has room on the left
+  { from: 'banners/alligator-float.png', to: 'highlights/off-the-clock', crop: { left: 0, top: 89, width: 1774, height: 709 }, flop: true, width: 1774, height: 709, side: 'bottom', feather: 0 },
+  { from: 'banners/alligator-float.png', to: 'highlights/off-the-clock-mobile', crop: { left: 0, top: 0, width: 900, height: 887 }, flop: true, width: 900, height: 1420, side: 'bottom', feather: 130 }
 ]
 
 for (const cut of cuts) {
   const input = sharp(SOURCE + cut.from)
-  const art = await (cut.enlarge ? sharper(input) : cut.crop ? input.extract(cut.crop) : input).removeAlpha().png().toBuffer()
+  const cropped = await (cut.enlarge ? sharper(input) : cut.crop ? input.extract(cut.crop) : input).removeAlpha().png().toBuffer()
+  const art = cut.flop ? await sharp(cropped).flop().png().toBuffer() : cropped
   const { width, height } = await sharp(art).metadata()
   const fade = { right: 'x2="1" y2="0"', bottom: 'x2="0" y2="1"', top: 'x1="0" x2="0" y1="1" y2="0"' }[cut.side]
   const solid = cut.feather ? 1 - cut.feather / (cut.side === 'right' ? width : height) : 1

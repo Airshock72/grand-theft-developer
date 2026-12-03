@@ -1,4 +1,8 @@
 import { useEffect, useLayoutEffect } from 'react'
+import Blog from './components/Blog'
+import City from './components/City'
+import Clients from './components/Clients'
+import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import Opening from './components/Opening'
 import Services from './components/Services'
@@ -24,7 +28,11 @@ function App() {
       <main>
         <Opening />
         <Services />
+        <City />
+        <Clients />
+        <Blog />
       </main>
+      <Footer />
     </>
   )
 }

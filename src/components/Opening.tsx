@@ -3,6 +3,7 @@ import featuredMobile from '../assets/site/meet-the-developer/featured-mobile.av
 import sceneMobile from '../assets/site/meet-the-developer/scene-mobile.avif'
 import scene from '../assets/site/meet-the-developer/scene.avif'
 import { LINKS, meet } from '../content'
+import Card from './Card'
 import Hero from './Hero'
 import { PlayIcon } from './Icons'
 
@@ -32,17 +33,7 @@ function Opening() {
         </section>
       </div>
       <div className='cards meet-cards'>
-        <a href={LINKS.watchFeatured} className='card card-featured'>
-          <picture>
-            <source media='(max-width: 767px) and (orientation: portrait)' srcSet={featuredMobile} />
-            <img src={featuredDesktop} alt='' className='card-art' />
-          </picture>
-          <span className='card-text'>
-            <span className='eyebrow'>{meet.featured.eyebrow}</span>
-            <span className='card-title'>{meet.featured.title}</span>
-            <span className='card-button'><PlayIcon />{meet.featured.button}</span>
-          </span>
-        </a>
+        <Card className='card-featured' link={LINKS.watchFeatured} art={featuredDesktop} mobileArt={featuredMobile} {...meet.featured} title={[meet.featured.title]} before={<PlayIcon />} />
         <ul className='projects'>
           {meet.projects.map(({ eyebrow, title, link }, i) => {
             const image = art[`../assets/site/meet-the-developer/card-${i + 1}.avif`]

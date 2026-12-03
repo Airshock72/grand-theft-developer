@@ -27,7 +27,7 @@ for (const n of list.split(',').map(Number)) {
     const o = (s: string) => Number(getComputedStyle(document.querySelector(s)!).opacity).toFixed(2)
     const top = (s: string) => Math.round(document.querySelector(s)!.getBoundingClientRect().top)
     const v = document.querySelector('video')!
-    return `y ${Math.round(scrollY)}/${document.documentElement.scrollHeight} art ${o('.hero-art')} logo ${o('.hero-logo')} scene ${o('.scene')} pill ${o('.pill-small')} video ${o('.services-backdrop')} t ${v.currentTime.toFixed(2)}/${v.duration} featured ${top('.card-featured')} tall ${top('.card-tall')} wide ${document.documentElement.scrollWidth}`
+    return `y ${Math.round(scrollY)}/${document.documentElement.scrollHeight} art ${o('.hero-art')} logo ${o('.hero-logo')} scene ${o('.scene')} pill ${o('.pill-small')} video ${o('.services .backdrop')} t ${v.currentTime.toFixed(2)}/${v.duration} featured ${top('.card-featured')} tall ${top('.card-tall')} wide ${document.documentElement.scrollWidth}`
   }))
   shots.push(await sharp(await page.screenshot()).resize({ width: width > height ? 480 : 220 }).png().toBuffer())
 }

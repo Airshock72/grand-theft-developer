@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { FPS, FRAME_COUNT as FRAMES, readFrames } from './videoFrames'
+import { FPS, FRAME_COUNT, readFrames } from './videoFrames'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -15,6 +15,7 @@ const VIDEO_FADE = 0.71
 const SCRUB_START = 0.3
 const SCRUB_END = 1.85
 const SMOOTH_MS = 110
+const CITY_FRAMES = 149
 const VIDEO_DIM_START = 1.88
 const VIDEO_DIM_END = 2.4
 
@@ -22,9 +23,28 @@ export const PILL_EVENT = 'gtd:pill'
 
 const showPill = (shown: boolean) => window.dispatchEvent(new CustomEvent<boolean>(PILL_EVENT, { detail: shown }))
 
+// Where the rider is in the city clip (share of its width), from start to end
+const RIDER = [0.73, 0.675, 0.63, 0.6, 0.575, 0.57, 0.567]
+
+// Keeps the rider in view where the window is narrower than the clip
+function followRider(video: HTMLVideoElement, progress: number) {
+  const { clientWidth, clientHeight } = video
+  const spare = clientHeight * 16 / 9 - clientWidth
+  if (spare <= 0) return
+  const place = progress * (RIDER.length - 1)
+  const index = Math.min(Math.floor(place), RIDER.length - 2)
+  const center = gsap.utils.interpolate(RIDER[index], RIDER[index + 1], place - index)
+  const position = gsap.utils.clamp(0, 1, (center * clientHeight * 16 / 9 - clientWidth / 2) / spare)
+  video.style.objectPosition = `${(position * 100).toFixed(2)}% 50%`
+}
+
 // Follows the scroll position smoothly. Draws frames from memory, blending neighbours while moving and
 // resting on a whole frame. Until the frames are ready it seeks the video instead.
-function scrubVideo(video: HTMLVideoElement, canvas: HTMLCanvasElement, start: () => number, height: () => number) {
+// The city clip is too long to keep in memory (about 550 MB), but its version has fast jumps, so it always seeks.
+function scrubVideo(section: HTMLElement, frameCount: number, inMemory: boolean, height: () => number) {
+  const video = section.querySelector<HTMLVideoElement>('video')!
+  const canvas = section.querySelector<HTMLCanvasElement>('canvas')!
+  const start = () => section.getBoundingClientRect().top + window.scrollY
   const context = canvas.getContext('2d')
   const upright = window.matchMedia('(orientation: portrait)')
   let frames: Array<ImageBitmap> = []
@@ -37,7 +57,7 @@ function scrubVideo(video: HTMLVideoElement, canvas: HTMLCanvasElement, start: (
     const control = new AbortController()
     reading = control
     // Only a file already in memory can be read quickly
-    if (!context || !video.src.startsWith('blob:')) return
+    if (!inMemory || !context || !video.src.startsWith('blob:')) return
     try {
       const next = await readFrames(video.src, upright.matches, control.signal)
       if (control.signal.aborted) {
@@ -71,9 +91,10 @@ function scrubVideo(video: HTMLVideoElement, canvas: HTMLCanvasElement, start: (
 
   const tick = (_time: number, delta: number) => {
     const progress = gsap.utils.clamp(0, 1, (window.scrollY - start() - SCRUB_START * height()) / ((SCRUB_END - SCRUB_START) * height()))
-    const target = Math.round(progress * (FRAMES - 1))
+    const target = Math.round(progress * (frameCount - 1))
     shown += (target - shown) * (1 - Math.exp(-delta / SMOOTH_MS))
     if (Math.abs(target - shown) < 0.02) shown = target
+    if (!inMemory) followRider(video, shown / (frameCount - 1))
     if (frames.length) {
       draw()
       return
@@ -113,11 +134,7 @@ export function startScroll() {
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const opening = document.querySelector<HTMLElement>('.opening')!
     const hero = document.querySelector<HTMLElement>('.hero')!
-    const stage = document.querySelector<HTMLElement>('.services')!
     const play = document.querySelector<HTMLElement>('.scene-play')!
-    const video = document.querySelector<HTMLVideoElement>('video.services-video')!
-    const canvas = document.querySelector<HTMLCanvasElement>('canvas.services-video')!
-    const backdrop = document.querySelector<HTMLElement>('.services-backdrop')!
 
     const lenis = new Lenis({ anchors: true })
     lenis.on('scroll', ScrollTrigger.update)
@@ -173,24 +190,36 @@ export function startScroll() {
     play.addEventListener('focus', onFocus)
     // Lenis can cancel the browser's own jump to a focused card, so bring the card into view here
     const onCardFocus = (event: FocusEvent) => {
-      const card = event.target instanceof Element ? event.target.closest<HTMLElement>('.card') : null
+      const card = event.target instanceof Element ? event.target.closest<HTMLElement>('.card, .post, .section-header, .footer a') : null
       if (!card) return
       const { top, bottom } = card.getBoundingClientRect()
-      if (top < 0 || bottom > window.innerHeight) lenis.scrollTo(card, { offset: -0.12 * height() })
+      // A scroll still on its way to an older target would otherwise move the card out of view again
+      if (lenis.isScrolling || top < 0 || bottom > window.innerHeight) lenis.scrollTo(top + window.scrollY - 0.12 * height())
     }
     document.addEventListener('focusin', onCardFocus)
 
-    const start = () => stage.getBoundingClientRect().top + window.scrollY
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: stage, start: 'top top', end: () => `+=${VIDEO_DIM_END * height()}`, scrub: true, invalidateOnRefresh: true }
-    })
-      .fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: VIDEO_FADE }, 0)
-      .to(backdrop, { opacity: 0, duration: VIDEO_DIM_END - VIDEO_DIM_START }, VIDEO_DIM_START)
-    const stopScrub = scrubVideo(video, canvas, start, height)
+    const pin = (selector: string, frameCount: number, inMemory: boolean) => {
+      const section = document.querySelector<HTMLElement>(selector)!
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: section, start: 'top top', end: () => `+=${VIDEO_DIM_END * height()}`, scrub: true, invalidateOnRefresh: true }
+      })
+        .fromTo(section.querySelector('.backdrop'), { opacity: 0 }, { opacity: 1, duration: VIDEO_FADE }, 0)
+        .to(section.querySelector('.backdrop'), { opacity: 0, duration: VIDEO_DIM_END - VIDEO_DIM_START }, VIDEO_DIM_START)
+      return scrubVideo(section, frameCount, inMemory, height)
+    }
+    const stopServices = pin('.services', FRAME_COUNT, true)
+    const stopCity = pin('.city', CITY_FRAMES, false)
+
+    // The text's colours stay still on the screen while the text scrolls through them
+    const cityText = document.querySelector<HTMLElement>('.city-text')!
+    const moveColors = () => cityText.style.setProperty('--shift', `${-cityText.getBoundingClientRect().top}px`)
+    ScrollTrigger.create({ trigger: cityText, start: 'top bottom', end: 'bottom top', onUpdate: moveColors, onRefresh: moveColors })
 
     return () => {
-      stopScrub()
+      stopServices()
+      stopCity()
+      cityText.style.removeProperty('--shift')
       play.removeEventListener('focus', onFocus)
       document.removeEventListener('focusin', onCardFocus)
       resize.disconnect()
