@@ -19,7 +19,6 @@ export const LINKS = {
   instagram: 'https://www.instagram.com/gela_lomidze__?utm_source=qr&dmpr=cmxuNTNiNjhyYTJm',
   email: 'mailto:gelagela2222@gmail.com',
   phone: 'tel:+995598775776',
-  resume: `${import.meta.env.BASE_URL}Gela_Lomidze_Resume.pdf`,
   certificates: 'https://www.linkedin.com/in/gela-lomidze-b11b44206/overlay/Education/708908472/treasury/?profileId=ACoAADR-iT0BW4EhfVejJDB_M96eD5OlwdhYSXU'
 }
 
@@ -184,8 +183,7 @@ export const footer = {
     { name: 'Instagram', link: LINKS.instagram }
   ],
   links: [
-    { name: 'Email', link: LINKS.email },
-    { name: 'Résumé', link: LINKS.resume }
+    { name: 'Email', link: LINKS.email }
   ],
   badge: 'D',
   badgeTitle: 'Rated D for Developer',

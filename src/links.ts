@@ -1,2 +1,2 @@
-// Links to other sites and the résumé open in a new tab
-export const newTab = (link: string) => link.startsWith('http') || link.endsWith('.pdf') ? { target: '_blank', rel: 'noreferrer' } : {}
+// Links to other sites open in a new tab
+export const newTab = (link: string) => link.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {}
