@@ -64,14 +64,14 @@ You need an internet connection to see the videos.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the site and updates it as you edit |
-| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run build` | Checks the types and builds the site into `dist/`, ready for search engines |
 | `npm run preview` | Opens the built site; run `npm run build` first |
 | `npm run lint` | Checks the code for problems |
 
 ## Where things are
 
 ```
-public/            site icons
+public/            site icons and the sharing picture
 src/
   components/      the parts of the page
   content.ts       the text and links
@@ -82,7 +82,7 @@ src/
 tools/             image and measuring scripts
 ```
 
-To change the text or links, edit `src/content.ts`. The page title and description are in `index.html`.
+To change the text or links, edit `src/content.ts`. The page title, description and search tags are in `index.html`. If the site's address changes, update it there and in `tools/prerender.ts`.
 
 ## Contact
 

@@ -42,7 +42,7 @@ function Opening() {
         <div className='card card-featured'>
           <picture>
             <source media='(max-width: 767px) and (orientation: portrait)' srcSet={featuredMobile} />
-            <img src={featuredDesktop} alt='' className='card-art' />
+            <img src={featuredDesktop} alt='' loading='lazy' className='card-art' />
           </picture>
           <div className='card-text'>
             <h3 className='card-title'>{meet.featured.title}</h3>
@@ -57,7 +57,7 @@ function Opening() {
             return (
               <li key={eyebrow}>
                 <a href={link} {...newTab(link)} className='card card-project'>
-                  {image && <img src={image} alt='' className='card-art' />}
+                  {image && <img src={image} alt='' loading='lazy' className='card-art' />}
                   <span className='project-overlay'>
                     <span className='project-button'>
                       {meet.projectButton}

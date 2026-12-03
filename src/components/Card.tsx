@@ -19,11 +19,11 @@ function Card({ className, link, art, mobileArt, eyebrow, title, text, button }:
     <a href={link} className={`card ${className}`} {...newTab(link)}>
       <picture>
         {mobileArt && <source media={PHONE} srcSet={mobileArt} />}
-        <img src={art} alt='' className='card-art' />
+        <img src={art} alt='' loading='lazy' className='card-art' />
       </picture>
       <span className='card-text'>
         {eyebrow && <span className='eyebrow'>{eyebrow}</span>}
-        <span className='card-title'>{title.map((line) => <span key={line} className='block'>{line}</span>)}</span>
+        <span className='card-title' role='heading' aria-level={3}>{title.map((line) => <span key={line} className='block'>{line}</span>)}</span>
         {text && <span className='card-copy'>{text}</span>}
         <span className='card-button'>
           {button}

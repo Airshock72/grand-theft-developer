@@ -26,7 +26,7 @@ function Layer({ name, className }: LayerProps) {
 function Hero() {
   return (
     <section className='hero'>
-      <h1 className='sr-only top-0'>{hero.title}</h1>
+      <h1 className='sr-only top-0'>{hero.heading}</h1>
       <div className='hero-block'>
         <div className='hero-poster'>
           <div className='hero-art'>

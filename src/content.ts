@@ -40,6 +40,7 @@ export const backToTop = 'Back to top'
 
 export const hero = {
   title: 'Grand Theft Developer',
+  heading: 'Gela Lomidze, Full-Stack Developer in Tbilisi, Georgia',
   tagline: ['Full-stack', 'developer'],
   button: 'Hire Me'
 }

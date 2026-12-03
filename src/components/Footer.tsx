@@ -6,7 +6,7 @@ import { ArrowIcon, SocialIcon } from './Icons'
 function Footer() {
   return (
     <footer className='footer'>
-      <img src={logo} alt={hero.title} className='footer-logo' />
+      <img src={logo} alt={hero.title} loading='lazy' className='footer-logo' />
       <a href={LINKS.buildYourOwn} className='footer-pill' {...newTab(LINKS.buildYourOwn)}>
         <span className='footer-pill-title'>{footer.pill}<ArrowIcon /></span>
         <span>{footer.pillText}</span>

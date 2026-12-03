@@ -9,7 +9,8 @@ import Card from './Card'
 
 function Services() {
   return (
-    <section className='pinned services' aria-label={services.heading}>
+    <section className='pinned services' aria-labelledby='services-title'>
+      <h2 id='services-title' className='sr-only top-0'>{services.heading}</h2>
       <Backdrop url={media.services.video} />
       <div className='cards pinned-cards'>
         <Card className='card-service card-tall' link={LINKS.codeRescue} art={tallDesktop} mobileArt={tallMobile} {...services.rescue} title={[services.rescue.title]} />
