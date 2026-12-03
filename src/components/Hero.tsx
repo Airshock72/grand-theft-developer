@@ -1,10 +1,25 @@
-import posterLogo from '../assets/site/hero/desktop/poster-logo.avif'
-import poster from '../assets/site/hero/desktop/poster.avif'
-import posterLogoMobile from '../assets/site/hero/mobile/poster-logo.avif'
-import posterMobile from '../assets/site/hero/mobile/poster.avif'
 import { DISCLAIMER, hero, LINKS } from '../content'
 
 const PHONE = '(max-width: 767px) and (orientation: portrait)'
+
+const desktop = import.meta.glob<string>(['../assets/site/hero/desktop/shard-*.avif', '../assets/site/hero/desktop/logo-*.avif'], { eager: true, import: 'default' })
+const mobile = import.meta.glob<string>(['../assets/site/hero/mobile/shard-*.avif', '../assets/site/hero/mobile/logo-*.avif'], { eager: true, import: 'default' })
+
+const SHARDS = Array.from({ length: 10 }, (_, i) => `shard-${String(i + 1).padStart(2, '0')}`)
+
+interface LayerProps {
+  name: string
+  className: string
+}
+
+function Layer({ name, className }: LayerProps) {
+  return (
+    <picture className={className}>
+      <source media={PHONE} srcSet={mobile[`../assets/site/hero/mobile/${name}.avif`]} />
+      <img src={desktop[`../assets/site/hero/desktop/${name}.avif`]} alt='' />
+    </picture>
+  )
+}
 
 function Hero() {
   return (
@@ -12,14 +27,10 @@ function Hero() {
       <h1 className='sr-only top-0'>{hero.title}</h1>
       <div className='hero-block'>
         <div className='hero-poster'>
-          <picture>
-            <source media={PHONE} srcSet={posterMobile} />
-            <img src={poster} alt='' />
-          </picture>
-          <picture>
-            <source media={PHONE} srcSet={posterLogoMobile} />
-            <img src={posterLogo} alt='' />
-          </picture>
+          <div className='hero-frame' />
+          {SHARDS.map((name) => <Layer key={name} name={name} className='hero-shard' />)}
+          <Layer name='logo-vi' className='hero-vi' />
+          <Layer name='logo-gta' className='hero-words' />
         </div>
         <div className='hero-row'>
           <p className='hero-tagline'>

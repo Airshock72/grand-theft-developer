@@ -11,8 +11,26 @@
       content="Portfolio of Airshock, a full-stack developer in Tbilisi, Georgia. Fan-made GTA VI-style portfolio. Not affiliated with Rockstar Games."
     />
     <title>Grand Theft Developer · Airshock, Full-Stack Developer</title>
+    <style>
+      html { background: #080914; }
+      #loader {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: linear-gradient(190deg, #1a1a31, #0f0d1c 55%, #0a0a18);
+      }
+      #loader div { display: grid; width: 148px; }
+      #loader svg { grid-area: 1 / 1; overflow: visible; fill: none; stroke: #45435f; stroke-width: 6; }
+      #loader .loader-shine {
+        stroke: #fff;
+        -webkit-mask: linear-gradient(120deg, transparent 42%, #000 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+        mask: linear-gradient(120deg, transparent 42%, #000 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+        animation: loader-shine 1.6s linear infinite;
+      }
+      @keyframes loader-shine { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+      @media (prefers-reduced-motion: reduce) { #loader .loader-shine { display: none; } }
+    </style>
   </head>
   <body>
+    <div id="loader" role="status" aria-label="Loading"><div aria-hidden="true"><!--loader-logo--></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
