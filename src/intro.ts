@@ -42,7 +42,7 @@ export function startIntro() {
     gsap.set('.hero-shard, .hero-vi', { opacity: 0, scale: 2.28 })
     gsap.set('.hero-block', { scale: 1.2 })
     gsap.set('.hero-words', { '--reveal': 0.35 })
-    gsap.set('.hero-tagline, .hero-tags, .hero-disclaimer, .hero .pill, .navbar', { opacity: 0 })
+    gsap.set('.hero-tagline, .hero .contacts, .hero-disclaimer, .hero .pill, .navbar', { opacity: 0 })
   })
 
   const play = () => {
@@ -65,7 +65,7 @@ export function startIntro() {
         .to('.hero-words', { '--reveal': 1.18, duration: 0.76, ease: 'none' }, LOGO_START + 0.5)
         .to('.hero-shard', { opacity: 1, duration: 1, ease: 'sine.inOut' }, TEXT_START)
         .to('.hero .pill', { opacity: 1, duration: 0.78, ease: 'sine.in' }, TEXT_START)
-        .to('.hero-tagline, .hero-tags, .hero-disclaimer', { opacity: 1, duration: 1.42, ease: 'sine.inOut' }, TEXT_START)
+        .to('.hero-tagline, .hero .contacts, .hero-disclaimer', { opacity: 1, duration: 1.42, ease: 'sine.inOut' }, TEXT_START)
         .to('.navbar', { opacity: 1, duration: 1.5, ease: 'sine.inOut' }, TEXT_START)
         .to('.hero-frame', { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, FRAME_START)
     })

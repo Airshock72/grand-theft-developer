@@ -9,7 +9,6 @@ import { city, highlights, LINKS } from '../content'
 import Backdrop from './Backdrop'
 import Card from './Card'
 
-// A keyframe every 3 frames makes each jump quick. Checked against the original: same length and motion.
 const VIDEO = media.city.video.replace('/upload/', '/upload/ac_none,q_auto:good,vc_h264,ki_0.125/')
 
 function City() {
@@ -21,9 +20,9 @@ function City() {
           <h2 id='city-title'>{city.title}</h2>
           <p>{city.bio}</p>
         </div>
-        <Card className='card-service card-short text-left-side' link={LINKS.hireMe} art={work} mobileArt={workMobile} {...highlights.work} />
-        <Card className='card-service card-short' link={LINKS.caseStudy} art={heist} mobileArt={heistMobile} {...highlights.heist} />
-        <Card className='card-service card-short text-left-side' link={LINKS.about} art={off} mobileArt={offMobile} {...highlights.off} />
+        <Card className='card-service card-short card-work text-left-side' link={LINKS.hireMe} art={work} mobileArt={workMobile} {...highlights.work} />
+        <Card className='card-service card-short card-heist' link={LINKS.shockAuto} art={heist} mobileArt={heistMobile} {...highlights.heist} />
+        <Card className='card-service card-short card-off text-left-side' link={LINKS.about} art={off} mobileArt={offMobile} {...highlights.off} />
       </div>
     </section>
   )

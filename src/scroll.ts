@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { startGlow } from './glow'
 import { FPS, FRAME_COUNT, readFrames } from './videoFrames'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -134,7 +135,7 @@ export function startScroll() {
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const opening = document.querySelector<HTMLElement>('.opening')!
     const hero = document.querySelector<HTMLElement>('.hero')!
-    const play = document.querySelector<HTMLElement>('.scene-play')!
+    const button = document.querySelector<HTMLElement>('.scene-actions')!
 
     const lenis = new Lenis({ anchors: true })
     lenis.on('scroll', ScrollTrigger.update)
@@ -169,8 +170,8 @@ export function startScroll() {
       .fromTo('.scene', { opacity: 0 }, { opacity: 1, duration: 0.65, immediateRender: true }, 0.8)
       .fromTo('.scene-heading', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1)
       .fromTo('.scene-heading', { scale: 1.06 }, { scale: 0.95, duration: 1.9 }, 1.1)
-      .fromTo(play, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2)
-      .to(play, { opacity: 0, duration: 0.35 }, DIM_START)
+      .fromTo(button, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2)
+      .to(button, { opacity: 0, duration: 0.35 }, DIM_START)
       .to('.scene', { opacity: 0, duration: DIM_END - DIM_START }, DIM_START)
 
     ScrollTrigger.create({
@@ -178,19 +179,19 @@ export function startScroll() {
       onEnter: () => showPill(true),
       onLeaveBack: () => showPill(false)
     })
-    // The play button can only be clicked while it shows
+    // The repository button and contacts can only be clicked while it shows
     ScrollTrigger.create({
       trigger: opening, start: () => `top+=${over() + 1.2 * height()} top`, end: () => `+=${1.4 * height()}`,
-      onToggle: ({ isActive }) => play.classList.toggle('is-live', isActive)
+      onToggle: ({ isActive }) => button.classList.toggle('is-live', isActive)
     })
     const onFocus = () => {
       const seen = (window.scrollY - over()) / height()
       if (seen < SCENE_SHOWN || seen > DIM_START) lenis.scrollTo(over() + SCENE_SHOWN * height())
     }
-    play.addEventListener('focus', onFocus)
+    button.addEventListener('focusin', onFocus)
     // Lenis can cancel the browser's own jump to a focused card, so bring the card into view here
     const onCardFocus = (event: FocusEvent) => {
-      const card = event.target instanceof Element ? event.target.closest<HTMLElement>('.card, .post, .section-header, .footer a') : null
+      const card = event.target instanceof Element ? event.target.closest<HTMLElement>('.card, .section-header, .footer a') : null
       if (!card) return
       const { top, bottom } = card.getBoundingClientRect()
       // A scroll still on its way to an older target would otherwise move the card out of view again
@@ -208,6 +209,7 @@ export function startScroll() {
         .to(section.querySelector('.backdrop'), { opacity: 0, duration: VIDEO_DIM_END - VIDEO_DIM_START }, VIDEO_DIM_START)
       return scrubVideo(section, frameCount, inMemory, height)
     }
+    const stopGlow = startGlow()
     const stopServices = pin('.services', FRAME_COUNT, true)
     const stopCity = pin('.city', CITY_FRAMES, false)
 
@@ -217,10 +219,11 @@ export function startScroll() {
     ScrollTrigger.create({ trigger: cityText, start: 'top bottom', end: 'bottom top', onUpdate: moveColors, onRefresh: moveColors })
 
     return () => {
+      stopGlow()
       stopServices()
       stopCity()
       cityText.style.removeProperty('--shift')
-      play.removeEventListener('focus', onFocus)
+      button.removeEventListener('focusin', onFocus)
       document.removeEventListener('focusin', onCardFocus)
       resize.disconnect()
       ruler.remove()

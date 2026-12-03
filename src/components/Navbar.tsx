@@ -1,6 +1,8 @@
 import { useLayoutEffect, useState } from 'react'
 import { LINKS, navbar } from '../content'
+import { newTab } from '../links'
 import { PILL_EVENT } from '../scroll'
+import MusicButton from './MusicButton'
 
 function Navbar() {
   const [pastHero, setPastHero] = useState(false)
@@ -15,11 +17,8 @@ function Navbar() {
     <header className='navbar'>
       <a href={LINKS.top} className='monogram' aria-label='GTD, back to top'>{navbar.monogram}</a>
       <div className='navbar-actions'>
-        <a href={LINKS.hireMe} className={`pill pill-small ${pastHero ? 'is-shown' : ''}`}>{navbar.button}</a>
-        <button type='button' className='menu-button' aria-label={navbar.menu}>
-          <span />
-          <span />
-        </button>
+        <a href={LINKS.hireMe} className={`pill pill-small ${pastHero ? 'is-shown' : ''}`} {...newTab(LINKS.hireMe)}>{navbar.button}</a>
+        <MusicButton />
       </div>
     </header>
   )

@@ -1,3 +1,4 @@
+import { newTab } from '../links'
 import { ArrowIcon } from './Icons'
 
 interface SectionHeaderProps {
@@ -11,7 +12,7 @@ function SectionHeader({ id, title, linkText, link }: SectionHeaderProps) {
   return (
     <div className='section-header'>
       <h2 id={id}>{title}</h2>
-      <a href={link} aria-label={`${linkText}: ${title}`}>{linkText}<ArrowIcon /></a>
+      <a href={link} {...newTab(link)} aria-label={`${linkText}: ${title}`}>{linkText}<ArrowIcon /></a>
     </div>
   )
 }

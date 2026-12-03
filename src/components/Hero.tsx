@@ -1,4 +1,6 @@
 import { DISCLAIMER, hero, LINKS } from '../content'
+import { newTab } from '../links'
+import Contacts from './Contacts'
 
 const PHONE = '(max-width: 767px) and (orientation: portrait)'
 
@@ -42,10 +44,8 @@ function Hero() {
             <br />
             {hero.tagline[1]}
           </p>
-          <a href={LINKS.hireMe} className='pill'>{hero.button}</a>
-          <ul className='hero-tags'>
-            {hero.tags.map((tag) => <li key={tag}>{tag}</li>)}
-          </ul>
+          <a href={LINKS.hireMe} className='pill' {...newTab(LINKS.hireMe)}>{hero.button}</a>
+          <Contacts />
         </div>
       </div>
       <div className='hero-foot'>

@@ -14,6 +14,8 @@ const loaderLogo = (): Plugin => ({
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative addresses work on GitHub Pages, where the site is in a subfolder
+  base: './',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve'
