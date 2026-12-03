@@ -23,14 +23,18 @@ function Layer({ name, className }: LayerProps) {
 
 function Hero() {
   return (
-    <section id='top' className='hero'>
+    <section className='hero'>
       <h1 className='sr-only top-0'>{hero.title}</h1>
       <div className='hero-block'>
         <div className='hero-poster'>
-          <div className='hero-frame' />
-          {SHARDS.map((name) => <Layer key={name} name={name} className='hero-shard' />)}
-          <Layer name='logo-vi' className='hero-vi' />
-          <Layer name='logo-gta' className='hero-words' />
+          <div className='hero-art'>
+            <div className='hero-frame' />
+            {SHARDS.map((name) => <Layer key={name} name={name} className='hero-shard' />)}
+          </div>
+          <div className='hero-logo'>
+            <Layer name='logo-vi' className='hero-vi' />
+            <Layer name='logo-gta' className='hero-words' />
+          </div>
         </div>
         <div className='hero-row'>
           <p className='hero-tagline'>
@@ -44,7 +48,9 @@ function Hero() {
           </ul>
         </div>
       </div>
-      <p className='hero-disclaimer'>{DISCLAIMER}</p>
+      <div className='hero-foot'>
+        <p className='hero-disclaimer'>{DISCLAIMER}</p>
+      </div>
     </section>
   )
 }
