@@ -1,75 +1,90 @@
-# React + TypeScript + Vite
+# Grand Theft Developer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The portfolio of **Gela Lomidze** (Airshock), a frontend-focused full-stack developer in Tbilisi, Georgia. Its look and scrolling are inspired by the GTA VI website.
 
-Currently, two official plugins are available:
+> Fan-made GTA VI-style portfolio. Not affiliated with Rockstar Games.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's on the page
 
-## React Compiler
+- **Hero:** picture pieces fly in and form a collage, then the logo appears
+- **Meet the Developer:** my tech stack and four projects with live demos
+- **Services:** a video that moves as you scroll, and what I can do for you
+- **Tbilisi, Georgia:** my bio over a city video, and what I'm working on now
+- **Missions:** my work history
+- **Wanted Level:** my skills, shown as five stars
+- **Countdown:** time left until New Year in Tbilisi
+- **Extras:** a glow that follows the mouse, a music button, and a back-to-top button
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The site works on phones and computers. It also has a calmer version for people who turn on reduced motion.
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Tool | Used for |
+|---|---|
+| React 19 | Building the page |
+| TypeScript 6 | All the code |
+| Vite 8 | Running and building the site |
+| Tailwind CSS 4 and custom CSS | Styling |
+| GSAP and ScrollTrigger | Animations |
+| Lenis | Smooth scrolling |
+| Web Audio API | Music made in the browser |
+| Cloudinary | Hosting the videos |
+| ESLint | Checking the code |
+| sharp and Playwright | Scripts that prepare images and measure pages |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Run it on your computer
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+You need [Node.js](https://nodejs.org/) 24 or newer and [Git](https://git-scm.com/).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Download the project:
 
-```
+   ```bash
+   git clone https://github.com/Airshock72/grand-theft-developer.git
+   cd grand-theft-developer
+   ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install the packages:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```bash
+   npm install
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Start the site:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the address shown in the terminal, usually http://localhost:5173.
+
+You need an internet connection to see the videos.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the site and updates it as you edit |
+| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run preview` | Opens the built site; run `npm run build` first |
+| `npm run lint` | Checks the code for problems |
+
+## Where things are
 
 ```
+public/            site icons
+src/
+  components/      the parts of the page
+  content.ts       the text and links
+  index.css        the styles
+  intro.ts         the opening animation
+  scroll.ts        the scroll animations
+  assets/          images, fonts and video links
+tools/             image and measuring scripts
+```
+
+To change the text or links, edit `src/content.ts`. The page title and description are in `index.html`.
+
+## Contact
+
+- [GitHub](https://github.com/Airshock72)
+- [LinkedIn](https://www.linkedin.com/in/gela-lomidze-b11b44206/)
