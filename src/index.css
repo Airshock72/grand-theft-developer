@@ -1208,6 +1208,10 @@
     text-transform: uppercase;
   }
 
+  .mission.is-active {
+    grid-column: 1 / -1;
+  }
+
   .mission.is-active .mission-status {
     background: #d8ff97;
   }
@@ -1393,6 +1397,13 @@
 
     .mission {
       padding: 24px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .mission.is-active .mission-goals {
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(34 * var(--u));
     }
   }
 

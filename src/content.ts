@@ -1,6 +1,4 @@
-// Every word on the page. CONTENT.md is the source of truth.
 const GITHUB = 'https://github.com/Airshock72'
-// Opens a new LinkedIn message to the developer. Visitors must be signed in to LinkedIn.
 const LINKEDIN_MESSAGE = 'https://www.linkedin.com/messaging/compose/?recipient=gela-lomidze-b11b44206'
 
 export const LINKS = {
@@ -49,7 +47,7 @@ export const hero = {
 
 export const stack = {
   label: 'Tech stack',
-  tags: ['React', 'Typescript', 'MySQL', 'C#', 'Next.js', 'React Native', 'Tailwind', 'AntD', 'MUI', 'ShadCn', 'Bootstrap', 'ASP.NET Core']
+  tags: ['React', 'TypeScript', 'Next.js', 'React Native', 'C#', 'ASP.NET Core', 'SQL', 'Tailwind CSS', 'Ant Design', 'Material UI', 'shadcn/ui', 'Bootstrap']
 }
 
 export const meet = {
@@ -81,7 +79,7 @@ export const services = {
 
 export const city = {
   title: 'Tbilisi, Georgia.',
-  bio: 'I\'m Gela Lomidze, also known as Airshock, a full-stack developer who has spent 6+ years building products for startups, agencies and teams that need to ship fast without breaking things. I work across the whole stack, from the interface people see to the API and database behind it, and I care about code the next developer will thank me for.'
+  bio: 'I\'m Gela Lomidze, also known as Airshock, a frontend-focused full-stack developer with 6+ years of experience. I\'ve built web applications for government, a university and private clients. I work across the whole stack, from the interface people see to the API and database behind it, and I care about code the next developer will thank me for.'
 }
 
 export const highlights = {
@@ -98,13 +96,29 @@ export const missions = {
   list: [
     {
       place: 'Ministry of Labor, Health and Social Defense of Georgia',
-      role: 'React / TypeScript Web Developer, Information Technology Agency',
+      role: 'Full Stack Developer (Frontend-Focused), Information Technology Agency',
       dates: '03/2025 – Present',
       active: true,
       objectives: [
-        'Built a government portal where self-employed foreign nationals apply for the legal right to work in Georgia',
-        'Built a verification system for medical studies under the Universal Health Care Program',
-        'Built an internal system for managing state utilities, with operator, manager and admin roles'
+        'Main frontend contributor on the seven government applications below, with React 19, TypeScript, Vite and REST APIs',
+        'Work Right: employer portal with multi-step forms, online payment, PDF export, SMS codes and charts',
+        'Unified Electronic System: labor migration back office with application review, change history and statistics',
+        'Online Immigration Application: work permit portal for self-employed foreigners in Georgian and English, with file uploads, payment and CAPTCHA',
+        'State Payouts: pensions and social assistance system with beneficiary records, application review and bank uploads',
+        'RAVS: medical study verification system with role-based access, clarification comments and status tracking',
+        'Subsistence Allowance Remote Application: public form in Georgian, Armenian and Azerbaijani',
+        'Methadone Therapy Visit Booking: public form with time slots and phone verification',
+        'Used modular architecture, typed API layers, useReducer state, token refresh and idle logout'
+      ]
+    },
+    {
+      place: 'Ilia State University',
+      role: 'React / TypeScript Web Developer (Contract)',
+      dates: '03/2025 – 06/2026',
+      active: false,
+      objectives: [
+        'Continued creating and changing React components for the internal HR and procurement web application',
+        'Updated and restructured existing code, with GitLab for version control'
       ]
     },
     {
@@ -114,8 +128,8 @@ export const missions = {
       active: false,
       objectives: [
         'Built a cross-platform AI application with React, TypeScript, Bootstrap and Webpack',
-        'Added AI chat, conversation history and search',
-        'Added authorization, dark and light themes, and several languages'
+        'Developed AI chat with conversation history, search and extended features',
+        'Added authorization, dark and light themes, and multilingual support'
       ]
     },
     {
@@ -124,20 +138,22 @@ export const missions = {
       dates: '01/2024 – 02/2025',
       active: false,
       objectives: [
-        'Built a full-scale distribution application from scratch',
-        'Connected products, orders and related data to backend APIs',
-        'Set up separate access for users, distributors and admins'
+        'Built a full-scale distribution application from scratch, including architecture, state management and a custom Webpack setup',
+        'Connected backend APIs for products, orders and related data',
+        'Added role-based access with separate user, distributor and admin permissions',
+        'Designed a maintainable codebase with clear data flow and a responsive interface'
       ]
     },
     {
       place: 'Ilia State University',
-      role: 'React / TypeScript Web Developer',
-      dates: '10/2021 – 06/2026',
+      role: 'React / TypeScript Web Developer (Full Time)',
+      dates: '10/2021 – 03/2025',
       active: false,
       objectives: [
-        'Built and changed React components for the internal app used by HR and procurement',
-        'Reviewed code every day with the lead engineer and the team',
-        'Took part in pre-project analysis and technical assessments'
+        'Created and changed React components for the internal web application used by HR and procurement',
+        'Reviewed code daily with the lead software engineer and the team',
+        'Updated and restructured code written by other colleagues',
+        'Took part in pre-project analysis and technical assessments; used GitLab for version control'
       ]
     }
   ]
@@ -146,11 +162,11 @@ export const missions = {
 export const wanted = {
   heading: 'Wanted Level',
   groups: [
-    { name: 'Languages', skills: ['JavaScript (ES6+)', 'TypeScript', 'C#'] },
-    { name: 'Frameworks', skills: ['React', 'Next.js', 'React Native'] },
-    { name: 'Interface', skills: ['HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Ant Design', 'Material UI', 'shadcn/ui'] },
-    { name: 'Backend', skills: ['ASP.NET Core Web API', 'EF Core', 'REST APIs', 'SQL'] },
-    { name: 'Tools', skills: ['Git', 'GitHub', 'GitLab', 'Vite', 'Webpack'] }
+    { name: 'Languages', skills: ['JavaScript (ES6+)', 'TypeScript', 'C#', 'SQL', 'HTML5', 'CSS3'] },
+    { name: 'Frontend', skills: ['React', 'Next.js', 'React Native', 'React Router', 'React Hook Form', 'i18next', 'Recharts'] },
+    { name: 'UI', skills: ['Ant Design', 'Material UI', 'shadcn/ui', 'Tailwind CSS', 'Bootstrap'] },
+    { name: 'Backend', skills: ['ASP.NET Core Web API', 'EF Core', 'Dependency Injection', 'REST APIs', 'Relational databases'] },
+    { name: 'Tools', skills: ['Git', 'GitHub', 'GitLab', 'Vite', 'Webpack', 'ESLint', 'Prettier'] }
   ]
 }
 

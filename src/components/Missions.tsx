@@ -7,7 +7,7 @@ function Missions() {
       <SectionHeader id='missions-title' title={missions.heading} linkText={missions.link} link={LINKS.certificates} />
       <ul className='mission-list'>
         {missions.list.map(({ place, role, dates, active, objectives }) => (
-          <li key={place} className={`mission ${active ? 'is-active' : ''}`}>
+          <li key={`${place} ${dates}`} className={`mission ${active ? 'is-active' : ''}`}>
             <div className='mission-top'>
               <span className='mission-status'>{active ? missions.active : missions.passed}</span>
               <span>{dates}</span>
